@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100d1c" />
+    <meta name="description" content="คลังการ์ดและระบบสแกน AR สำหรับเกม โอมจงมู...สาธุ 99" />
+    <title>โอมจงมู...สาธุ 99 | AR Card Collection</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div id="app" aria-live="polite">
+      <div class="boot-screen"><span class="brand-mark" aria-hidden="true">✦</span><p>กำลังเปิดคลังการ์ด…</p></div>
+    </div>
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#app").innerHTML = `
+          <section class="setup-notice" role="alert">
+            <h1>ต้องเปิดเว็บไซต์ผ่านเซิร์ฟเวอร์ในเครื่อง</h1>
+            <p>การเปิด index.html โดยตรงจะถูกเบราว์เซอร์บล็อก เพราะแอปโหลดข้อมูลการ์ดและ JavaScript module แยกไฟล์</p>
+            <p>ดับเบิลคลิก <code>start-app.cmd</code> ในโฟลเดอร์โปรเจกต์ แล้วเปิดหน้า <code>http://127.0.0.1:4173</code></p>
+          </section>`;
+      }
+    </script>
+  </body>
+</html>
