@@ -1,0 +1,32 @@
+{
+  "projectName": "โอมจงมู...สาธุ 99",
+  "ar": {
+    "engine": "MindAR",
+    "targetFile": "./assets/targets.mind",
+    "maxTrackedTargets": 1,
+    "targetIndexToCardId": {
+      "0": "01",
+      "1": "02",
+      "2": "03",
+      "3": "04",
+      "4": "05",
+      "5": "06",
+      "6": "07",
+      "7": "08",
+      "8": "09",
+      "9": "10"
+    }
+  },
+  "cards": [
+    { "id": "01", "targetName": "tag_01", "targetIndex": 0, "tagImage": "./assets/cards/tag_01.jpg", "contentImage": "./assets/cards/in_01.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "02", "targetName": "tag_02", "targetIndex": 1, "tagImage": "./assets/cards/tag_02.jpg", "contentImage": "./assets/cards/in_02.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "03", "targetName": "tag_03", "targetIndex": 2, "tagImage": "./assets/cards/tag_03.jpg", "contentImage": "./assets/cards/in_03.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "04", "targetName": "tag_04", "targetIndex": 3, "tagImage": "./assets/cards/tag_04.jpg", "contentImage": "./assets/cards/in_04.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "05", "targetName": "tag_05", "targetIndex": 4, "tagImage": "./assets/cards/tag_05.jpg", "contentImage": "./assets/cards/in_05.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "06", "targetName": "tag_06", "targetIndex": 5, "tagImage": "./assets/cards/tag_06.jpg", "contentImage": "./assets/cards/in_06.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "07", "targetName": "tag_07", "targetIndex": 6, "tagImage": "./assets/cards/tag_07.jpg", "contentImage": "./assets/cards/in_07.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "08", "targetName": "tag_08", "targetIndex": 7, "tagImage": "./assets/cards/tag_08.jpg", "contentImage": "./assets/cards/in_08.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "09", "targetName": "tag_09", "targetIndex": 8, "tagImage": "./assets/cards/tag_09.jpg", "contentImage": "./assets/cards/in_09.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" },
+    { "id": "10", "targetName": "tag_10", "targetIndex": 9, "tagImage": "./assets/cards/tag_10.jpg", "contentImage": "./assets/cards/in_10.jpg", "title": "", "category": "", "skillName": "", "skillDescription": "", "usage": "", "additionalInfo": "" }
+  ]
+}
