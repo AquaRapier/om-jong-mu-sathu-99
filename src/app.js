@@ -114,13 +114,16 @@ function detailPage(card, cards) {
   </div></section>`;
 }
 
-function scannerPage() {
-  return `<section class="scanner-intro"><p class="section-kicker">IMAGE TARGET SCANNER</p><h1 class="page-heading">สแกนการ์ด AR</h1><p class="page-intro">วางการ์ดให้อยู่ในกรอบ และถือโทรศัพท์ให้นิ่ง ระบบจะแสดงภาพ In-card ที่ตรงกับ Tag Card</p></section>
+function scannerPage(cards) {
+  return `<section class="scanner-intro"><p class="section-kicker">IMAGE TARGET SCANNER</p><h1 class="page-heading">สแกนการ์ด AR</h1><p class="page-intro">เลือกการ์ดที่ถืออยู่ แล้วจัดการ์ดจริงให้ตรงกับภาพจางๆ บนหน้าจอ เมื่อกล้องจับภาพได้ In-card จะปรากฏทับบนการ์ด</p></section>
     <div id="scanner-content"><div class="setup-notice"><h2>กำลังตรวจสอบระบบสแกน…</h2><p>กล้องจะยังไม่เปิดจนกว่าจะกดปุ่มเริ่มสแกน</p></div></div>`;
 }
 
-function scanMarkup() {
-  return `<div class="scanner-layout"><div class="scanner-panel"><div class="scan-stage" id="scan-stage"><div id="ar-scene-mount" aria-hidden="true"></div><div class="scan-frame" aria-hidden="true"></div><div class="scan-guide" id="scan-guide">วาง Tag Card ให้อยู่ในกรอบ</div></div>
+function scanMarkup(cards) {
+  const selected = cards[0];
+  const picker = cards.map((card) => `<button class="scan-card-choice${card.id === selected?.id ? " is-selected" : ""}" type="button" data-scan-card-id="${card.id}" aria-pressed="${card.id === selected?.id}" aria-label="เลือก Tag Card หมายเลข ${card.id}"><img src="${escapeHtml(card.tagImage)}" alt="" loading="lazy" /><span>${card.id}</span></button>`).join("");
+  return `<div class="scan-card-picker" aria-label="เลือกการ์ดสำหรับจัดตำแหน่ง"><span class="scan-picker-label">เลือกการ์ดที่กำลังจะสแกน</span><div class="scan-card-choices">${picker}</div></div>
+    <div class="scanner-layout"><div class="scanner-panel"><div class="scan-stage" id="scan-stage"><div id="ar-scene-mount" aria-hidden="true"></div><div class="scan-card-guide" id="scan-card-guide" aria-hidden="true"><img id="scan-tag-ghost" src="${escapeHtml(selected?.tagImage || "")}" alt="" /><div class="scan-frame"></div></div><div class="scan-guide" id="scan-guide">ภาพจางคือแนววาง Tag Card</div></div>
       <div class="scanner-controls"><div class="scan-status" id="scan-status" role="status" data-kind="info"><span class="status-dot" aria-hidden="true"></span><span id="scan-status-text">เตรียมระบบสแกน…</span></div>
         <div class="scan-buttons"><button class="button button-primary" id="scan-start" type="button" disabled>${icon("scan")}เปิดกล้อง</button><button class="button button-secondary" id="scan-stop" type="button" disabled>${icon("close")}ปิดกล้อง</button></div><div id="scan-result"></div>
       </div>
@@ -151,7 +154,7 @@ async function render() {
   let content = "";
   if (route.page === "gallery") content = galleryPage(cards);
   else if (route.page === "detail") content = detailPage(cards.find((item) => item.id === route.cardId), cards);
-  else if (route.page === "scan") content = scannerPage();
+  else if (route.page === "scan") content = scannerPage(cards);
   else content = homePage(cards);
   appRoot.innerHTML = shell(content, route);
   if (route.page === "scan") prepareScanner(renderId);
@@ -207,6 +210,18 @@ function showScanResult(card) {
   result.innerHTML = `<div class="scan-result">${imageBlock(card, "content")}<div><h2 class="scan-result-title">${card.title ? escapeHtml(card.title) : `การ์ดหมายเลข ${card.id}`}</h2><p class="scan-result-copy">พบ Tag Card · ${card.id}</p></div><a class="button button-quiet" href="${pageUrl("detail", card.id)}" aria-label="ดูรายละเอียดการ์ด ${card.id}">${icon("arrow")}</a></div>`;
 }
 
+function updateScanGuide(cardId) {
+  const card = cardData.cards.find((item) => item.id === cardId);
+  if (!card) return;
+  const ghost = document.querySelector("#scan-tag-ghost");
+  if (ghost) ghost.src = card.tagImage;
+  document.querySelectorAll("[data-scan-card-id]").forEach((button) => {
+    const selected = button.dataset.scanCardId === cardId;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+}
+
 function mapCameraError(error) {
   const name = error?.name || error?.message || "";
   if (!window.isSecureContext) return "ต้องเปิดเว็บไซต์ผ่าน HTTPS หรือ localhost ก่อนจึงจะใช้กล้องได้";
@@ -228,11 +243,11 @@ async function prepareScanner(renderId) {
   }
   if (!window.isSecureContext) {
     setScanStatus("กล้องต้องเปิดผ่าน HTTPS หรือ localhost", "error");
-    host.innerHTML = scanMarkup();
+    host.innerHTML = scanMarkup(cardData.cards || []);
     setScanStatus("กล้องต้องเปิดผ่าน HTTPS หรือ localhost", "error");
     return;
   }
-  host.innerHTML = scanMarkup();
+  host.innerHTML = scanMarkup(cardData.cards || []);
   setScanStatus("กำลังโหลดระบบสแกน…", "info");
   try {
     const aframeUrl = "https://aframe.io/releases/1.6.0/aframe.min.js";
@@ -259,7 +274,8 @@ async function mountARScene(targetUrl) {
   scene.setAttribute("mindar-image", `imageTargetSrc: ${targetUrl}; autoStart: false; uiScanning: false; maxTrack: 1;`);
   scene.setAttribute("embedded", "");
   scene.setAttribute("color-space", "sRGB");
-  scene.setAttribute("renderer", "colorManagement: true, physicallyCorrectLights");
+  scene.setAttribute("renderer", "alpha: true, colorManagement: true, physicallyCorrectLights");
+  scene.style.background = "transparent";
   scene.setAttribute("vr-mode-ui", "enabled: false");
   scene.setAttribute("device-orientation-permission-ui", "enabled: false");
   scene.innerHTML = `<a-assets timeout="30000">${assets}</a-assets><a-camera position="0 0 0" look-controls="enabled: false"></a-camera>${targets}`;
@@ -292,12 +308,15 @@ async function mountARScene(targetUrl) {
     const found = () => {
       if (scanSession !== session || !session.running || session.activeCardId === card.id) return;
       session.activeCardId = card.id;
+      updateScanGuide(card.id);
+      document.querySelector("#scan-stage")?.setAttribute("data-target-found", "true");
       setScanStatus(`ตรวจพบ Tag Card หมายเลข ${card.id}`, "success");
       showScanResult(card);
     };
     const lost = () => {
       if (scanSession !== session || !session.running || session.activeCardId !== card.id) return;
       session.activeCardId = null;
+      document.querySelector("#scan-stage")?.removeAttribute("data-target-found");
       const result = document.querySelector("#scan-result");
       if (result) result.innerHTML = "";
       setScanStatus("ไม่พบการ์ดในกรอบแล้ว ยก Tag Card กลับเข้ามาเพื่อสแกนต่อ", "info");
@@ -345,12 +364,15 @@ async function stopScanSession() {
 appRoot.addEventListener("click", (event) => {
   const action = event.target.closest("[data-action]")?.dataset.action;
   if (action === "home") navigate("home");
+  const selectedCardId = event.target.closest("[data-scan-card-id]")?.dataset.scanCardId;
+  if (selectedCardId) updateScanGuide(selectedCardId);
   if (event.target.closest("#scan-start")) startScanner();
   if (event.target.closest("#scan-stop")) {
     const session = scanSession;
     if (session) {
       session.running = false;
       session.activeCardId = null;
+      document.querySelector("#scan-stage")?.removeAttribute("data-target-found");
       document.querySelector("#scan-result")?.replaceChildren();
       document.querySelector("#scan-stage")?.removeAttribute("data-active");
       session.system.stop().catch((error) => console.warn("Could not stop scanner", error));
