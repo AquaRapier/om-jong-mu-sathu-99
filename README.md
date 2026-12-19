@@ -31,7 +31,7 @@
 
 ตรวจ manifest และไฟล์ภาพด้วย `node scripts/verify-project.mjs`
 
-ตัวเว็บเป็นไฟล์ static จึงนำโฟลเดอร์โปรเจกต์ไปเผยแพร่บน GitHub Pages หรือ Firebase Hosting ได้ โปรเจกต์นี้ยังไม่ได้เชื่อมบัญชีโฮสต์หรือเผยแพร่ URL จริง
+เว็บสาธารณะเผยแพร่ผ่าน GitHub Pages แล้ว: [เปิดโอมจงมู...สาธุ 99](https://aquarapier.github.io/om-jong-mu-sathu-99/) โดยใช้ branch `main` และโฟลเดอร์รากของ repository
 
 ## หมายเหตุการทำงาน
 
