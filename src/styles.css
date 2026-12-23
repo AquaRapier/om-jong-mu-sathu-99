@@ -132,32 +132,30 @@ img { display: block; max-width: 100%; }
 .detail-tag-name { margin-top: 3px; font-size: 13px; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.scanner-intro { margin-bottom: 18px; }
-.scanner-panel { overflow: hidden; border: 1px solid rgba(217,181,109,.25); border-radius: 22px; background: #171322; box-shadow: 0 20px 50px rgba(0,0,0,.22); }
-.scan-stage { position: relative; min-height: 310px; aspect-ratio: 4 / 5; max-height: 70vh; overflow: hidden; background: radial-gradient(circle at 50% 42%, rgba(128,99,180,.2), transparent 42%), #11101b; }
-.scan-stage[data-active="true"] { aspect-ratio: auto; height: min(65vh, 620px); }
-.scan-guide { position: absolute; z-index: 3; right: 16px; bottom: 15px; left: 16px; color: #f5efdf; text-align: center; text-shadow: 0 2px 9px #000; font-size: 12px; }
-.scan-stage[data-target-found="true"] .scan-guide { opacity: 0; }
+.app-shell-scan { width: 100%; height: 100vh; height: 100dvh; min-height: 100vh; min-height: 100dvh; overflow: hidden; padding: 0; background: #000; }
+.app-shell-scan .site-header, .app-shell-scan .site-footer, .app-shell-scan .bottom-nav { display: none; }
+.app-shell-scan .main-content { width: 100%; height: 100vh; height: 100dvh; min-height: 100vh; min-height: 100dvh; margin: 0; padding: 0; }
+.scanner-camera-only { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #000; }
+.scan-stage { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; max-height: none; overflow: hidden; background: #000; }
+.scan-stage[data-active="true"] { height: auto; }
 #ar-scene-mount { position: absolute; inset: 0; }
 #ar-scene-mount:empty { display: none; }
 #ar-scene-mount a-scene { position: absolute !important; inset: 0 !important; z-index: 1; width: 100% !important; height: 100% !important; background: transparent !important; }
-#ar-scene-mount video.ar-camera-feed { position: absolute !important; z-index: 0 !important; display: block !important; max-width: none !important; }
+#ar-scene-mount video.ar-camera-feed { position: absolute !important; z-index: 0 !important; display: block !important; visibility: visible !important; opacity: 1 !important; max-width: none !important; }
 #ar-scene-mount canvas { position: absolute !important; z-index: 1 !important; width: 100% !important; height: 100% !important; background: transparent !important; object-fit: cover; pointer-events: none; }
-.scanner-controls { display: grid; gap: 13px; padding: 16px; }
-.scan-status { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; color: #d8d0df; background: rgba(255,255,255,.03); font-size: 13px; line-height: 1.65; }
+.scanner-controls { position: absolute; z-index: 4; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); left: 16px; display: flex; justify-content: center; padding: 0; pointer-events: none; }
+.scan-status { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; color: #d8d0df; background: rgba(16,13,28,.84); font-size: 13px; line-height: 1.65; }
+.scanner-camera-only .scan-status[data-kind="error"] { position: absolute; top: 16px; right: 0; left: 0; width: 100%; height: auto; margin: 0; padding: 12px 13px; clip: auto; clip-path: none; overflow: visible; white-space: normal; border-color: rgba(255,183,167,.35); color: #f5efdf; }
 .status-dot { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(217,181,109,.5); }
 .scan-status[data-kind="error"] .status-dot { background: var(--danger); box-shadow: 0 0 12px rgba(255,183,167,.45); }
 .scan-status[data-kind="success"] .status-dot { background: var(--success); box-shadow: 0 0 12px rgba(167,229,196,.45); }
-.scan-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.scan-result { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 12px; padding: 12px; border: 1px solid rgba(217,181,109,.25); border-radius: 15px; background: rgba(217,181,109,.06); }
-.scan-result .card-art { width: 60px; aspect-ratio: 2344 / 3281; }
-.scan-result-title { margin: 0; font-size: 13px; }
-.scan-result-copy { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.scan-buttons { display: flex; width: min(100%, 360px); gap: 9px; pointer-events: none; }
+.scan-buttons .button { flex: 1; pointer-events: auto; backdrop-filter: blur(12px); }
+.scan-buttons .button[hidden] { display: none !important; }
 .setup-notice { padding: 18px; border: 1px solid rgba(217,181,109,.25); border-radius: 18px; background: rgba(217,181,109,.055); }
 .setup-notice h2 { margin: 0; font-size: 17px; }
 .setup-notice p { margin: 8px 0 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .setup-notice a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
-.scanner-notes { margin: 13px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
 .bottom-nav { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 7px 12px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.07); background: rgba(16,13,28,.94); backdrop-filter: blur(18px); }
 .bottom-nav a { display: grid; min-height: 54px; align-content: center; justify-items: center; gap: 2px; border-radius: 13px; color: var(--muted); font-size: 10px; }
@@ -184,11 +182,6 @@ img { display: block; max-width: 100%; }
   .collection-meta { padding: 13px 14px 14px; }
   .detail-layout { grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: start; margin-top: 30px; }
   .detail-art { width: 100%; }
-  .scanner-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 18px; align-items: start; }
-  .scan-stage { min-height: 470px; aspect-ratio: 1 / 1; }
-  .scan-stage[data-active="true"] { height: min(70vh, 700px); }
-  .scanner-controls { padding: 18px; }
-  .scanner-side { align-self: start; }
 }
 
 @media (min-width: 980px) {
