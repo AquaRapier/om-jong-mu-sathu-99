@@ -155,9 +155,9 @@ img { display: block; max-width: 100%; }
 .scan-stage[data-target-found="true"] .scan-guide { opacity: 0; }
 #ar-scene-mount { position: absolute; inset: 0; }
 #ar-scene-mount:empty { display: none; }
-#ar-scene-mount a-scene, #ar-scene-mount canvas { background: transparent !important; }
-#ar-scene-mount a-scene { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
-#ar-scene-mount canvas { width: 100% !important; height: 100% !important; object-fit: cover; }
+#ar-scene-mount a-scene { position: absolute !important; inset: 0 !important; z-index: 0; width: 100% !important; height: 100% !important; background: transparent !important; }
+#ar-scene-mount video.ar-camera-feed { position: absolute !important; z-index: 0 !important; display: block !important; max-width: none !important; }
+#ar-scene-mount canvas { position: absolute !important; z-index: 1 !important; width: 100% !important; height: 100% !important; background: transparent !important; object-fit: cover; pointer-events: none; }
 .scanner-controls { display: grid; gap: 13px; padding: 16px; }
 .scan-status { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; color: #d8d0df; background: rgba(255,255,255,.03); font-size: 13px; line-height: 1.65; }
 .status-dot { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(217,181,109,.5); }

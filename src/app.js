@@ -291,6 +291,7 @@ async function mountARScene(targetUrl) {
   scanSession = session;
   scene.addEventListener("arReady", () => {
     if (scanSession !== session) return;
+    ensureCameraFeedVisible(scene);
     session.running = true;
     document.querySelector("#scan-stage")?.setAttribute("data-active", "true");
     setScanStatus("กล้องพร้อมแล้ว ยก Tag Card ให้อยู่ในกรอบ", "success");
@@ -329,6 +330,20 @@ async function mountARScene(targetUrl) {
   setScannerControls({ canStart: true, running: false });
 }
 
+function ensureCameraFeedVisible(scene) {
+  const video = scene.querySelector("video");
+  if (!video) {
+    console.warn("MindAR started without a camera video element");
+    return;
+  }
+  video.classList.add("ar-camera-feed");
+  video.autoplay = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+}
+
 async function startScanner() {
   if (!scanSession || scanSession.running) return;
   if (!navigator.mediaDevices?.getUserMedia) {
@@ -340,6 +355,7 @@ async function startScanner() {
   try {
     await scanSession.system.start();
     if (scanSession && !scanSession.running) {
+      ensureCameraFeedVisible(scanSession.scene);
       scanSession.running = true;
       document.querySelector("#scan-stage")?.setAttribute("data-active", "true");
       setScanStatus("กล้องกำลังทำงาน ยก Tag Card ให้อยู่ในกรอบ", "success");
