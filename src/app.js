@@ -258,7 +258,7 @@ async function mountARScene(targetUrl) {
   scene.setAttribute("mindar-image", `imageTargetSrc: ${targetUrl}; autoStart: false; uiScanning: false; maxTrack: 1;`);
   scene.setAttribute("embedded", "");
   scene.setAttribute("color-space", "sRGB");
-  scene.setAttribute("renderer", { alpha: true, colorManagement: true });
+  scene.setAttribute("renderer", "alpha: true, colorManagement: true, physicallyCorrectLights");
   scene.style.background = "transparent";
   scene.setAttribute("vr-mode-ui", "enabled: false");
   scene.setAttribute("device-orientation-permission-ui", "enabled: false");
